@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff8f3;
+  --color-blush: #f5dde1;
+  --color-dusty: #c77d89;
+  --color-wine: #722f42;
+  --color-ink: #493638;
+  --color-paper: #fffdf8;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Caveat", cursive;
+
+  --shadow-soft: 0 10px 40px -12px rgb(73 54 56 / 0.25);
+  --shadow-polaroid: 0 1px 2px rgb(73 54 56 / 0.08), 0 14px 30px -10px rgb(73 54 56 / 0.3);
+}
+
+html {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-blush);
+  color: var(--color-wine);
+}
+
+/* Paper texture: fine grain */
+.paper {
+  background-color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Ruled lines on top of the grain, spaced to match the letter's 2.5rem line height */
+.paper-ruled {
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 2.4rem, rgb(199 125 137 / 0.18) 2.4rem 2.5rem),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 100% 2.5rem, 160px 160px;
+  background-repeat: repeat-y, repeat;
+  background-position: 0 2.15rem, 0 0;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Floating hearts & particles (pure CSS, GPU-friendly) */
+@keyframes float-up {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(var(--s)); opacity: 0; }
+  12% { opacity: var(--o); }
+  85% { opacity: var(--o); }
+  100% { transform: translate3d(var(--drift), -115vh, 0) rotate(var(--rot)) scale(var(--s)); opacity: 0; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 0.9; transform: scale(1.15); }
+}
+
+@keyframes slow-zoom {
+  from { transform: scale(1.06); }
+  to { transform: scale(1.14); }
+}
+
+.float-heart {
+  position: absolute;
+  bottom: -2rem;
+  animation: float-up var(--dur) linear var(--delay) infinite;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.twinkle {
+  position: absolute;
+  border-radius: 9999px;
+  animation: twinkle var(--dur) ease-in-out var(--delay) infinite;
+}
+
+.slow-zoom {
+  animation: slow-zoom 24s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-heart { display: none; }
+  .twinkle, .slow-zoom { animation: none; }
+  .twinkle { opacity: 0.5; }
+}
