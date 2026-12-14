@@ -13,6 +13,20 @@ npm run build    # production build
 npm start        # serve the production build
 ```
 
+## Deploy to Vercel
+
+The project is ready for Vercel: `vercel.json` sets the framework, build commands, caching for photos, and headers that keep the site out of search engines.
+
+1. Push your latest changes to GitHub.
+2. Go to [vercel.com/new](https://vercel.com/new), import the GitHub repository, and press **Deploy**. All the settings are picked up automatically, so there is nothing to fill in.
+3. Your site will be at `https://<project-name>.vercel.app`. Every push to GitHub redeploys it automatically.
+
+Optional:
+- **Custom domain:** add it under Project → Settings → Domains, then add an environment variable `NEXT_PUBLIC_SITE_URL=https://your-domain.com` so link previews use it.
+- **Password:** Project → Settings → Deployment Protection. Note that on the free plan this protects preview links only, not the main link.
+
+The countdown popup and the timer run on the visitor's own phone, using their local time, so it doesn't matter which timezone Vercel's servers are in.
+
 ## Personalise it: one file
 
 Everything personal is in **`data/loveConfig.ts`**. Search it for `TODO`.
@@ -26,6 +40,7 @@ Everything personal is in **`data/loveConfig.ts`**. Search it for `TODO`.
 | The love letter | `loveLetter`: `greeting`, `paragraphs` (one string per paragraph), `closing`, `signature` |
 | Final section | `forever` |
 | Music | `music` (set to `null` to remove the button) |
+| Countdown popup until a set moment | `revealAt`, e.g. `"2026-12-15T00:00"`, or `null` for no popup |
 
 ## Photos
 
